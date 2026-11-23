@@ -41,7 +41,7 @@ Performs a web request. NOTE: this is synchronous so it's recommended to execute
 | --- | --- | --- |
 | `host` | `string` | URL host. Example: `github.com` |
 | `path` | `string` | URL path. Example: `/octocat/CoolRepo` |
-| `headers` | `{ [integer]: string }` | HTTP headers. Must be a contiguous string array else the function will throw. Example: `{ "Content-Type: application/json", "Connection: keep-alive" }` |
+| `headers` | `{ [integer]: string }` | HTTP headers. Must be either a contiguous string array or an empty table, otherwise the function will throw. Example: `{ "Content-Type: application/json", "Connection: keep-alive" }` |
 
 ### Returns
 
@@ -63,7 +63,7 @@ Performs a web request. NOTE: this is synchronous so it's recommended to execute
 | --- | --- | --- |
 | `host` | `string` | URL host. Example: `github.com` |
 | `path` | `string` | URL path. Example: `/octocat/CoolRepo` |
-| `headers` | `{ [integer]: string }` | HTTP headers. Must be a contiguous string array else the function will throw. Example: `{ "Content-Type: application/json", "Connection: keep-alive" }` |
+| `headers` | `{ [integer]: string }` | HTTP headers. Must be either a contiguous string array or an empty table, otherwise the function will throw. Example: `{ "Content-Type: application/json", "Connection: keep-alive" }` |
 | `outFile` | `Path` | File destination to write to. If provided, the response bytes will be written to the file instead. |
 
 ### Returns
