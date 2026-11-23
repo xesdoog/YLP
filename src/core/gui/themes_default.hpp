@@ -388,10 +388,10 @@ namespace YLP::Frontend::DefaultThemes
             {"TabBorderSize", 1.0f},
         };
 		theme.m_Colors = {
-		    {"WindowBg", ImVec4(0.83, 0.83, 0.83, 1.00)},
+		    {"WindowBg", ImVec4(0.76, 0.76, 0.76, 1.0)},
 		    {"ChildBg", ImVec4(0.80, 0.80, 0.80, 1.0)},
 		    {"PopupBg", ImVec4(0.82, 0.82, 0.82, 1.0)},
-		    {"Border", ImVec4(0.15, 0.15, 0.15, 1.00)},
+		    {"Border", ImVec4(0.15, 0.15, 0.15, 1.0)},
 		    {"TitleBg", ImVec4(0.85, 0.85, 0.85, 0.90)},
 		    {"TitleBgActive", ImVec4(0.85, 0.85, 0.85, 0.90)},
 		    {"TitleBgCollapsed", ImVec4(0.85, 0.85, 0.85, 0.90)},

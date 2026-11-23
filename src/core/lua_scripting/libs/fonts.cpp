@@ -40,9 +40,9 @@ namespace YLP::LuaJIT
 
 			L.new_usertype<ImFont>("ImFont", sol::no_constructor);
 
-			/* @ylp.table Fonts
+			/*@ylp.table Fonts
 			* description
-				A readonly table that stores pointers to YLP's fonts. Used in combination with `ImGui.PushFont`
+				A readonly table that stores pointers to YLP's fonts. Used in `ImGui.PushFont`
 
 			* field Regular<userdata> The default font.
 			* field Small<userdata>

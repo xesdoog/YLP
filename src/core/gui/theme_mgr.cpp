@@ -44,16 +44,15 @@ namespace YLP::Frontend
 		{
 			IO::CreateFolder(jsonThemesPath);
 			std::ofstream f(jsonThemesPath / "readme.txt");
-			if (!f.is_open())
-				return;
-
-			f << "Visit https://github.com/xesdoog/YLP/tree/main/docs/themes to read more about custom themes.";
+			if (f.is_open())
+				f << "Visit https://github.com/xesdoog/YLP/tree/main/docs/themes to read more about custom JSON themes.";
 			return;
 		}
 
-		for (const auto& entry : fs::directory_iterator(jsonThemesPath))
+		std::error_code ec{};
+		for (const auto& entry : fs::directory_iterator(jsonThemesPath, ec))
 		{
-			if (!entry.is_regular_file() || entry.path().extension() != ".json")
+			if (!entry.is_regular_file(ec) || entry.path().extension() != ".json")
 				continue;
 
 			try
@@ -74,7 +73,7 @@ namespace YLP::Frontend
 			}
 			catch (const std::exception& e)
 			{
-				LOG_WARN("Failed to load theme from {}: {}", entry.path().string(), e.what());
+				LOG_WARN("Failed to load theme from '{}': {}", entry.path().string(), e.what());
 				continue;
 			}
 		}

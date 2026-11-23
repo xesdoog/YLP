@@ -261,22 +261,12 @@ namespace YLP::LuaJIT
 			if (!absPath.has_value())
 				return std::make_tuple(sol::reference(m_LuaState, sol::lua_nil), "io is restricted to the module's root only.");
 
-			LOG_DEBUG("sandbox io.open: BEFORE original");
-
 			auto result = m_LuaIoOpen(absPath->u8string().c_str(), mode);
-
-			LOG_DEBUG("sandbox io.open: AFTER original");
-
 			if (!result.valid())
 			{
 				sol::error err = result;
-				LOG_ERROR("original io.open failed: {}", err.what());
-
 				return std::make_tuple(sol::reference(m_LuaState, sol::lua_nil), err.what());
 			}
-
-			LOG_DEBUG("sandbox io.open: result valid");
-
 			return std::make_tuple(result.get<sol::reference>(), "");
 		};
 

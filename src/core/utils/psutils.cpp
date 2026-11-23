@@ -80,23 +80,24 @@ namespace YLP::PsUtils
 		if (std::chrono::steady_clock::now() - m_LastUpdated < 1s)
 			return;
 
-		HANDLE snapshot = CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0);
-		if (snapshot == INVALID_HANDLE_VALUE)
+		ScopedHandle snapshot(CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0));
+		if (!snapshot)
 			return;
 
 		PROCESSENTRY32W entry{.dwSize = sizeof(entry)};
 		std::vector<ProcessEntry> tempList{};
 
-		if (Process32FirstW(snapshot, &entry))
+		if (Process32FirstW(snapshot.Get(), &entry))
 		{
 			do
 			{
 				char name[260]{};
 				WideCharToMultiByte(CP_UTF8, 0, entry.szExeFile, -1, name, sizeof(name), nullptr, nullptr);
 
-				fs::path filePath{};
-				DWORD pid = entry.th32ProcessID;
+				bool validPathName = false;
+				DWORD pid          = entry.th32ProcessID;
 
+				fs::path filePath{};
 				ScopedHandle hProcess(OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, FALSE, pid));
 				if (hProcess)
 				{
@@ -104,34 +105,38 @@ namespace YLP::PsUtils
 					DWORD size = MAX_PATH;
 
 					if (QueryFullProcessImageNameW(hProcess.Get(), 0, buffer, &size))
-						filePath = fs::path(buffer);
+					{
+						filePath      = fs::path(buffer);
+						validPathName = true;
+					}
 				}
 
 				tempList.push_back({.m_Name = name, .m_Pid = pid, .m_ExePath = filePath});
 
-				if (auto it = m_ProcessIcons.find(filePath); it == m_ProcessIcons.end())
+				if (validPathName)
 				{
-					if (auto maybeData = GetIconFromProcessPath(filePath); maybeData.has_value())
+					if (auto it = m_ProcessIcons.find(filePath); it == m_ProcessIcons.end())
 					{
-						auto& data               = maybeData.value();
-						m_ProcessIcons[filePath] = std::move(data);
-						auto& cached             = m_ProcessIcons.at(filePath);
+						if (auto maybeData = GetIconFromProcessPath(filePath); maybeData.has_value())
+						{
+							m_ProcessIcons[filePath] = std::move(*maybeData);
+							auto& cached             = m_ProcessIcons.at(filePath);
 
-						Renderer::RequestTextureRaw(
-						    cached.m_Data,
-						    cached.m_Width,
-						    cached.m_Height,
-						    std::format("{} Icon", name),
-						    &cached.m_ImTex,
-						    false);
+							Renderer::RequestTextureRaw(
+								cached.m_Data,
+								cached.m_Width,
+								cached.m_Height,
+								std::format("{} Icon", name),
+								&cached.m_ImTex,
+								false);
+						}
+						else
+							m_ProcessIcons[filePath] = ProcessIconData{.m_LoadRequested = true};
 					}
-					else
-						m_ProcessIcons[filePath] = ProcessIconData{.m_LoadRequested = true};
 				}
-			} while (Process32NextW(snapshot, &entry));
+			} while (Process32NextW(snapshot.Get(), &entry));
 		}
 
-		CloseHandle(snapshot);
 		std::scoped_lock lock(m_Mutex);
 		m_Processes.swap(tempList);
 		m_LastUpdated = std::chrono::steady_clock::now();

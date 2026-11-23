@@ -126,16 +126,16 @@ namespace YLP::Frontend
 		void OnFileSelected(const IO::DllInfo& file)
 		{
 			std::string lastKnown = file.m_LastKnownProcess;
-			if (file.m_Checksum == lastSelectedDLL && selectedProcess.m_Name == lastKnown)
+			if (lastKnown.empty())
 				return;
 
-			if (lastKnown.empty())
+			if (file.m_Checksum == lastSelectedDLL && selectedProcess.m_Name == lastKnown)
 				return;
 
 			if (!initialized)
 				ProcessList::UpdateProcesses();
 
-			selectedProcess = {}; // is this even necessary? I know my goofy ass once injected YimLuaAPI into spotify because it was the last selected process
+			// selectedProcess = {}; // is this even necessary? I know my goofy ass once injected YimLuaAPI into spotify because it was the last selected process
 			for (auto& p : ProcessList::GetSnapshot())
 			{
 				if (p.m_Name == lastKnown)

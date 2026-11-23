@@ -165,6 +165,7 @@ LUA_REF_RE = re.compile(r"(lua://(\w+))")
 GROUPED_DEFS = {
 	"imgui" : "ImGui",
 	"imvec2" : "ImGui",
+	"libimdrawlist" : "ImGui",
 	"imgui_enums" : "ImGui/Enums",
 }
 

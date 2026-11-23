@@ -64,7 +64,7 @@ A launchpad for YimMenu Legacy and YimMenuV2 with opt-in automatic injection and
 
 ### Built-in Lua Scripting
 
-- Provides an optional LuaJIT scripting environment, unrelated to any game or mod.
+- Provides an optional LuaJIT scripting environment, unrelated to any specific game or mod.
 - Feature can be toggled on/off at any time.
 - All scripts placed in the `/Plugins` folder (`%AppData%\YLP\Plugins`) are automatically loaded on program start if the scripting feature is toggled on. Plugins must be placed in their own subfolders and have a main entry file named exactly `main.lua` *(case-sensitive)*.
 - Lua code can also be directly typed and executed in the `Lua Scripting` UI tab.
@@ -134,5 +134,5 @@ A huge thanks to the open source community and their immense contributions. You 
 ___
 
 > [!Important]
-> YLP is provided **as is**, without any warranty of any kind, express or implied.
-> The author shall not be held liable for any damages, data loss, or issues arising from the use or misuse of this software.
+> *YLP is provided **as is**, without any warranty of any kind, express or implied.*
+> *The author shall not be held liable for any damages, data loss, or issues arising from the use or misuse of this software.*

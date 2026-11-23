@@ -98,20 +98,26 @@ namespace YLP
 		m_IsTabSwitchInProgress = true;
 	}
 
+	static inline ImVec4 get_or(const std::string& n, ImGuiCol_ fallbackIdx)
+	{
+		auto& themeColors = ThemeManager::GetCurrentTheme()->m_Colors;
+		if (auto it = themeColors.find(n); it != themeColors.end())
+			return it->second;
+
+		return ImGui::GetStyleColorVec4(fallbackIdx);
+	}
+
 	void GUI::DrawImpl()
 	{
 		auto& cfg      = Config();
 		m_WindowSize   = Renderer::GetWindowSize();
 		m_SidebarWidth = cfg.expandedSidebar ? 160.0f : 60.0f;
 
-		Theme* currentTheme  = ThemeManager::GetCurrentTheme();
-		auto& themeColors    = currentTheme->m_Colors;
-		float alphaMult      = cfg.bgAlphaMultiplier;
-		ImGuiStyle& style    = ImGui::GetStyle();
-		ImVec4 windowBg      = style.Colors[ImGuiCol_WindowBg];
-		ImVec4 childBg       = style.Colors[ImGuiCol_ChildBg];
-		windowBg.w          *= alphaMult;
-		childBg.w           *= alphaMult;
+		const float alphaMult  = cfg.bgAlphaMultiplier;
+		ImVec4 windowBg        = get_or("WindowBg", ImGuiCol_WindowBg);
+		ImVec4 childBg         = get_or("ChildBg", ImGuiCol_ChildBg);
+		windowBg.w            *= alphaMult;
+		childBg.w             *= alphaMult;
 
 		ImGui::PushStyleColor(ImGuiCol_WindowBg, windowBg);
 		ImGui::PushStyleColor(ImGuiCol_ChildBg, childBg);

@@ -39,6 +39,10 @@ namespace YLP::IO
 
 		bool operator==(const DllInfo& other) const noexcept
 		{
+			if (m_Path == other.m_Path) // same file (maybe) different sha
+				return true;
+
+			// adding the same file from different locations counts towards the existing (if any) file so no duplicates
 			return m_Checksum == other.m_Checksum && m_Name == other.m_Name;
 		}
 	};

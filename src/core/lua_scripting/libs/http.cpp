@@ -33,11 +33,14 @@ namespace YLP::LuaJIT
 	private:
 		static inline std::vector<std::wstring> ParseHeaders(const sol::table& table)
 		{
+			if (table.empty())
+				return {};
+
 			std::vector<std::wstring> headers;
 			for (auto&& [i, v] : table)
 			{
 				if (!v.is<std::string>())
-					throw sol::error("HTTP headers must be a contiguous string array");
+					throw sol::error("'headers' argument must be either a contiguous string array or an empty table.");
 
 				headers.emplace_back(UTF8ToWide(v.as<std::string>() + "\r\n"));
 			}
@@ -58,13 +61,13 @@ namespace YLP::LuaJIT
 			* function Get Performs a web request. NOTE: this is synchronous so it's recommended to execute it in its own [Task](lua://Task)
 			* param host<string> URL host. Example: `github.com`
 			* param path<string> URL path. Example: `/octocat/CoolRepo`
-			* param headers<{ [integer]: string }> HTTP headers. Must be a contiguous string array else the function will throw. Example: `{ "Content-Type: application/json", "Connection: keep-alive" }`
+			* param headers<{ [integer]: string }> HTTP headers. Must be either a contiguous string array or an empty table, otherwise the function will throw. Example: `{ "Content-Type: application/json", "Connection: keep-alive" }`
 			* return HttpResponse response
 
 			* function Get Performs a web request. NOTE: this is synchronous so it's recommended to execute it in its own [Task](lua://Task)
 			* param host<string> URL host. Example: `github.com`
 			* param path<string> URL path. Example: `/octocat/CoolRepo`
-			* param headers<{ [integer]: string }> HTTP headers. Must be a contiguous string array else the function will throw. Example: `{ "Content-Type: application/json", "Connection: keep-alive" }`
+			* param headers<{ [integer]: string }> HTTP headers. Must be either a contiguous string array or an empty table, otherwise the function will throw. Example: `{ "Content-Type: application/json", "Connection: keep-alive" }`
 			* param outFile<Path> File destination to write to. If provided, the response bytes will be written to the file instead.
 			* return HttpResponse response
 			@*/
